@@ -1,0 +1,20 @@
+{
+  "name": "mern",
+  "version": "1.0.0",
+  "description": "collection of basic cum advanced Node.js codes and DSA in js",
+  "main": "javascript.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Suprava1234/-js-files.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Suprava1234/-js-files/issues"
+  },
+  "homepage": "https://github.com/Suprava1234/-js-files#readme"
+}
