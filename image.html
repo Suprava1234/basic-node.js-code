@@ -1,0 +1,218 @@
+!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Guess the Correct Image</title>
+  <style>
+    :root{
+      --accent:#2e8b57;
+      --muted:#f6f8fa;
+      --title:#1f3a3a;
+      --strip1:#fff9e6; /* pale yellow */
+      --strip2:#e8fbff; /* pale cyan */
+      --max-width:900px;
+    }
+    body{
+      font-family: "Georgia", "Times New Roman", serif;
+      background:#fff;
+      color:#123;
+      margin:0;
+      padding:32px 16px;
+      display:flex;
+      justify-content:center;
+    }
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+      border-left:6px solid #cfeadf;
+      padding:28px 36px;
+      box-sizing:border-box;
+      background:linear-gradient(180deg, rgba(0,0,0,0.00) 0%, rgba(0,0,0,0.00) 100%);
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-bottom:8px;
+    }
+    .logo{
+      width:48px;
+      height:48px;
+      display:inline-grid;
+      place-items:center;
+      border-radius:50%;
+      background:linear-gradient(135deg,#ff9db1,#ffd27a);
+      box-shadow:0 2px 6px rgba(0,0,0,0.06);
+      font-size:22px;
+    }
+    h1{
+      font-size:42px;
+      margin:0;
+      color:var(--title);
+      font-weight:700;
+    }
+    p.lead{
+      color:#1a61a3;
+      margin:12px 0 26px 0;
+      font-size:16px;
+    }
+
+    .option{
+      border-radius:8px;
+      padding:18px;
+      margin-bottom:22px;
+      box-shadow:0 1px 0 rgba(0,0,0,0.02);
+    }
+    .option-head{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-size:26px;
+      margin-bottom:10px;
+      color:#235;
+    }
+
+    .icon{
+      width:36px;
+      height:36px;
+      display:inline-grid;
+      place-items:center;
+      border-radius:6px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(250,250,250,0.6));
+      box-shadow:0 1px 0 rgba(0,0,0,0.04);
+    }
+
+    .desc{
+      padding:12px;
+      margin-bottom:12px;
+      border-radius:6px;
+      font-size:15px;
+    }
+    .desc.mountain{ background:var(--strip1); }
+    .desc.sea{ background:var(--strip2); }
+
+    .controls{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    button.choose{
+      padding:8px 12px;
+      border-radius:6px;
+      border:2px solid #bfc9c6;
+      background:#fff;
+      cursor:pointer;
+      font-weight:600;
+    }
+    button.choose:hover{ transform:translateY(-1px); }
+
+    .selected{
+      outline:3px solid rgba(46,139,87,0.16);
+      background:linear-gradient(90deg, rgba(46,139,87,0.03), rgba(255,255,255,0));
+    }
+
+    /* small helper for explanatory foot */
+    footer{
+      margin-top:22px;
+      font-size:13px;
+      color:#556;
+    }
+
+    @media (max-width:520px){
+      h1{ font-size:30px; }
+      .option-head{ font-size:20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container" role="main">
+    <header>
+      <div class="logo" aria-hidden="true">🧠</div>
+      <h1>Guess the Correct Image</h1>
+    </header>
+
+    <p class="lead">One of the below images is the correct hidden treasure. Can you guess which one?</p>
+
+    <!-- Option 1 -->
+    <section id="opt1" class="option" aria-labelledby="opt1-title">
+      <div class="option-head">
+        <span class="icon" aria-hidden="true">
+          <!-- simple mountain svg -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" role="img" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 20h20L13 6l-4 6-3-4-4 12z" fill="#7aa27a"/>
+          </svg>
+        </span>
+        <span id="opt1-title">Option 1</span>
+      </div>
+
+      <p class="desc mountain">Do you think the treasure is hidden in the mountains?</p>
+
+      <div class="controls">
+        <button class="choose" data-choice="1" aria-pressed="false">Choose This</button>
+      </div>
+    </section>
+
+    <!-- Option 2 -->
+    <section id="opt2" class="option" aria-labelledby="opt2-title">
+      <div class="option-head">
+        <span class="icon" aria-hidden="true">
+          <!-- simple wave svg -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" role="img" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 15c4-6 7 6 12 0 5-6 7 6 12 0" stroke="#5aa5d8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span id="opt2-title">Option 2</span>
+      </div>
+
+      <p class="desc sea">Or maybe it's under the sea?</p>
+
+      <div class="controls">
+        <button class="choose" data-choice="2" aria-pressed="false">Choose This</button>
+      </div>
+    </section>
+
+    <footer>
+      Tip: click a "Choose This" button to mark your guess.
+    </footer>
+  </main>
+
+  <script>
+    // tiny JS: highlight selection and alert
+    (function(){
+      const buttons = document.querySelectorAll('button.choose');
+      let selectedSection = null;
+
+      function clearSelection(){
+        if(selectedSection) {
+          selectedSection.classList.remove('selected');
+          const btn = selectedSection.querySelector('button.choose');
+          if(btn) btn.setAttribute('aria-pressed','false');
+        }
+        selectedSection = null;
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', e => {
+          const choice = btn.getAttribute('data-choice');
+          // find the section parent
+          const section = btn.closest('.option');
+          if(!section) return;
+          // toggle: if same clicked twice, unselect
+          if(section === selectedSection){
+            clearSelection();
+            return;
+          }
+          clearSelection();
+          section.classList.add('selected');
+          btn.setAttribute('aria-pressed','true');
+          selectedSection = section;
+          // show confirmation (you can replace with your own handler)
+          alert('You picked Option ' + choice + '. Good luck guessing!');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

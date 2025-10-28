@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Guess the Correct Image Game</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            background-color: #f0f8ff;
+        }
+        h2 {
+            color: #333;
+        }
+        .images {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        img {
+            width: 150px;
+            height: 150px;
+            border: 3px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        img:hover {
+            transform: scale(1.05);
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>🎯 Guess the Correct Image!</h2>
+    <p>Can you guess which one is the correct image?</p>
+
+    <div class="images">
+        <!-- Change image sources as you like -->
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Cat03.jpg" alt="Cat" onclick="checkAnswer('wrong', this)">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Golde33443.jpg" alt="Dog" onclick="checkAnswer('correct', this)">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Bird.jpg" alt="Bird" onclick="checkAnswer('wrong', this)">
+    </div>
+
+    <p id="result"></p>
+
+    <script>
+        function checkAnswer(answer, image) {
+            const result = document.getElementById("result");
+            const allImages = document.querySelectorAll("img");
+
+            // Reset borders
+            allImages.forEach(img => img.style.border = "3px solid transparent");
+
+            if (answer === 'correct') {
+                result.textContent = "🎉 Correct! You guessed it!";
+                result.style.color = "green";
+                image.style.border = "3px solid green";
+            } else {
+                result.textContent = "❌ Wrong! Try again.";
+                result.style.color = "red";
+                image.style.border = "3px solid red";
+            }
+        }
+    </script>
+
+</body>
+</html>
